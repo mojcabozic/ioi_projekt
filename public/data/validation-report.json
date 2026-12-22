@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "summary": {
+    "checksRun": 17,
+    "checksPassed": 17,
+    "checksFailed": 0,
+    "failedChecks": [],
+    "unexplainedDiscrepancies": 0,
+    "toleratedRoundingDifferences": 5,
+    "roundingExceptionCases": [
+      "Muta 2019 localSharePct",
+      "Muta 2019 outsideSharePct",
+      "Vojnik 2021 localSharePct",
+      "Vojnik 2021 outsideSharePct",
+      "Šmartno pri Litiji 2024 migrationIndex"
+    ]
+  },
+  "checks": [
+    {
+      "id": "csv_coverage",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "years": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "municipalities": 212,
+        "regions": 12,
+        "hasSlovenijaNationalRows": true,
+        "hasNeznano": true,
+        "odCsvCrosscheck": {
+          "file": "data/migracije_obcina_do_obcina.csv",
+          "cellsChecked": 316092,
+          "unknownOriginCellsChecked": 1484,
+          "mismatches": 0
+        },
+        "problems": []
+      }
+    },
+    {
+      "id": "csv_counts_complete_nonnegative",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "csv_published_values_preserved",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "preservedMetrics": [
+          "counts",
+          "netJobBalance",
+          "localSharePct",
+          "outsideSharePct",
+          "migrationIndex",
+          "regional published values",
+          "national rows"
+        ],
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "csv_municipality_identities",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "municipalityYearsChecked": 1484,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "csv_published_shares_tolerance",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "metricsChecked": 4452,
+        "tolerancePercentagePoints": 0.1,
+        "toleratedRoundingDifferences": [
+          {
+            "municipality": "Muta",
+            "municipalityId": "081",
+            "year": 2019,
+            "field": "localSharePct",
+            "published": 36.3,
+            "derived": 36.25,
+            "roundedDerived": 36.2,
+            "difference": 0.05,
+            "note": "Published half-up value preserved (differs from round-half-even at 1 decimal)."
+          },
+          {
+            "municipality": "Muta",
+            "municipalityId": "081",
+            "year": 2019,
+            "field": "outsideSharePct",
+            "published": 63.8,
+            "derived": 63.75,
+            "roundedDerived": 63.7,
+            "difference": 0.05,
+            "note": "Published half-up value preserved (differs from round-half-even at 1 decimal)."
+          },
+          {
+            "municipality": "Vojnik",
+            "municipalityId": "139",
+            "year": 2021,
+            "field": "localSharePct",
+            "published": 21.0,
+            "derived": 20.95,
+            "roundedDerived": 20.9,
+            "difference": 0.05,
+            "note": "Published half-up value preserved (differs from round-half-even at 1 decimal)."
+          },
+          {
+            "municipality": "Vojnik",
+            "municipalityId": "139",
+            "year": 2021,
+            "field": "outsideSharePct",
+            "published": 79.1,
+            "derived": 79.05,
+            "roundedDerived": 79.0,
+            "difference": 0.05,
+            "note": "Published half-up value preserved (differs from round-half-even at 1 decimal)."
+          },
+          {
+            "municipality": "Šmartno pri Litiji",
+            "municipalityId": "194",
+            "year": 2024,
+            "field": "migrationIndex",
+            "published": 56.3,
+            "derived": 56.25,
+            "roundedDerived": 56.2,
+            "difference": 0.05,
+            "note": "Published half-up value preserved (differs from round-half-even at 1 decimal)."
+          }
+        ],
+        "unexpectedExceptions": [],
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "csv_regional_published_vs_flows",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "regionalMetricsChecked": 273,
+        "maxDifferencePercentagePoints": 0.049764019,
+        "tolerancePercentagePoints": 0.1,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "csv_national_totals_reconcile",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "accountedFor": "Neznano residence row",
+        "yearsChecked": 7,
+        "problems": []
+      }
+    },
+    {
+      "id": "csv_detailed_vs_aggregate_crosscheck",
+      "gate": "CSV integrity",
+      "passed": true,
+      "details": {
+        "detailedFile": "data/migracije_med_obcinami_2019_2025.csv",
+        "aggregateFile": "data/migracije_po_obcinah_2019_2025.csv",
+        "maxDifference": 0.0,
+        "publishedRoundingDifferences": [],
+        "problems": []
+      }
+    },
+    {
+      "id": "flow_reconciles_csv",
+      "gate": "Flow integrity",
+      "passed": true,
+      "details": {
+        "municipalityYearsChecked": 1484,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "flow_national_baseline_2025",
+      "gate": "Flow integrity",
+      "passed": true,
+      "details": {
+        "totalEmployed": 922964,
+        "localWorkers": 411109,
+        "offDiagonalAllOrigins": 511855,
+        "incomingIncludingUnknownOrigin": 511855,
+        "problems": []
+      }
+    },
+    {
+      "id": "flow_region_pairs_integrity",
+      "gate": "Flow integrity",
+      "passed": true,
+      "details": {
+        "years": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "flow_region_aggregates_reconcile",
+      "gate": "Flow integrity",
+      "passed": true,
+      "details": {
+        "yearsChecked": 7,
+        "unknownHandledSeparately": true,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "flow_pairs_integrity",
+      "gate": "Flow integrity",
+      "passed": true,
+      "details": {
+        "years": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "originsPerYear": 213,
+        "destinationsPerYear": 212,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "geo_feature_counts_ids",
+      "gate": "Geography integrity",
+      "passed": true,
+      "details": {
+        "municipalityFeatures": 212,
+        "regionFeatures": 12,
+        "unknownAndNationalAbsent": true,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "geo_region_membership_dissolve",
+      "gate": "Geography integrity",
+      "passed": true,
+      "details": {
+        "regionsChecked": 12,
+        "municipalityMembershipChecked": 212,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "geo_simplified_valid_points_inside",
+      "gate": "Geography integrity",
+      "passed": true,
+      "details": {
+        "simplifiedVertexCount": 15376,
+        "sourceVertexCount": 479646,
+        "simplifiedVertexShare": 0.032057,
+        "totalAreaRetention": 1.00000307,
+        "minMunicipalityAreaRetention": 0.974195,
+        "representativePointsInside": true,
+        "problems": [],
+        "problemCount": 0
+      }
+    },
+    {
+      "id": "determinism_rebuild_checksums",
+      "gate": "Determinism",
+      "passed": true,
+      "details": {
+        "method": "Rebuilt from unchanged cached inputs into two temporary directories and compared SHA-256 hashes of every generated file.",
+        "filesCompared": 20,
+        "identical": true
+      }
+    }
+  ]
+}

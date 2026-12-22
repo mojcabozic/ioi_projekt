@@ -1,0 +1,148 @@
+% Self-contained five-slide pitch. Compile with: pdflatex project_proposal.tex
+% Run twice to resolve the total slide count. UTF-8; no external images or .bib needed.
+% Sources checked on 30 October 2026.
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+
+\definecolor{Ink}{HTML}{17324D}
+\definecolor{Teal}{HTML}{007F82}
+\definecolor{Muted}{HTML}{526273}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamercolor{title}{fg=Ink}
+\setbeamercolor{subtitle}{fg=Teal}
+\setbeamercolor{itemize item}{fg=Teal}
+\setbeamercolor{footline}{fg=Muted}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{footline}{%
+  \hspace{9mm}\scriptsize Commuting flows in Slovenia\hfill
+  \insertframenumber/\inserttotalframenumber\hspace{9mm}\vspace{3mm}}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Ink,
+  pdftitle={Commuting flows in Slovenia -- Project proposal},
+  pdfauthor={Mojca Božič, Gašper Petrovič, Martin Radman}}
+\newcommand{\source}[1]{\par\vspace{1.5mm}{\scriptsize\color{Muted}#1\par}}
+\newcommand{\gap}{\vspace{2mm}}
+
+\title{Commuting flows in Slovenia}
+\subtitle{An interactive, map-based exploration of work-related mobility}
+\author{Mojca Božič \and Gašper Petrovič \and Martin Radman}
+\institute{Interaktivnost in oblikovanje informacij\\Project proposal}
+\date{October 2026}
+
+\begin{document}
+
+% 1 / 5: Pitch and complete team list.
+\begin{frame}
+  \vspace{3mm}
+  {\usebeamerfont{title}\inserttitle\par}
+  \gap
+  {\large\color{Teal}\insertsubtitle\par}
+  \vspace{6mm}
+  \textbf{Our question}\\[1mm]
+  Where do people live and work, and which municipalities are
+  most strongly connected by commuting?
+  \vspace{6mm}
+
+  \textbf{Team members}\\[1mm]
+  Mojca Božič\quad\textbullet\quad Gašper Petrovič\quad\textbullet\quad Martin Radman
+  \vspace{4mm}
+
+  {\small Interaktivnost in oblikovanje informacij\enspace|\enspace Project proposal}
+\end{frame}
+
+% 2 / 5: The linked SURS release is a statistical source, not a scientific paper.
+\begin{frame}{Data and motivation}
+  \textbf{SURS: \emph{Delovne migracije, 2025}}\\[1mm]
+  The release reports that roughly every second employed person
+  worked outside their municipality of residence at the end of 2025.
+  \gap
+  \begin{itemize}
+    \setlength{\itemsep}{2mm}
+    \item \textbf{Core data:} SiStat table 0723405S --- annual counts of
+      employed people, excluding farmers, by municipality of residence
+      and work, with a sex breakdown.
+    \item \textbf{Map questions:} Which destinations attract the largest
+      inflows? Where do a municipality's residents work?
+    \item \textbf{Scope:} domestic municipality-to-municipality links;
+      residence and workplace records do not measure actual daily trips.
+  \end{itemize}
+  \source{Vir: SURS. \href{https://www.stat.si/StatWeb/News/Index/14244}{Delovne migracije, 2025 (19 March 2026)};
+    \href{https://pxweb.stat.si/SiStatData/pxweb/sl/Data/-/0723405S.px}{SiStat: annual origin--destination table 0723405S}.}
+\end{frame}
+
+% 3 / 5: Explicit scientific foundation and how each paper informs the project.
+\begin{frame}{Scientific foundation}
+  {\small
+  \textbf{Boyandin, Bertini, Bak \& Lalanne (2011)}\\
+  \href{https://doi.org/10.1111/j.1467-8659.2011.01946.x}{\emph{Flowstrates: An Approach for Visual Exploration of Temporal Origin-Destination Data}}\\
+  \textbf{Our use:} selection, filtering and linked map/time views.
+  \vspace{3mm}
+
+  \textbf{Pretnar Žagar, Hočevar \& Curk (2023)}\\
+  \href{https://doi.org/10.1140/epjds/s13688-023-00396-4}{\emph{Open data and quantitative techniques for anthropology of road traffic}}\\
+  \textbf{Our use:} daily traffic profiles from hourly Slovenian counts
+  (2015--2017) guide the optional time view.
+  \vspace{3mm}
+
+  \textbf{Johnson \& Nelson (1998)}\\
+  \href{https://doi.org/10.14714/CP30.663}{\emph{Using Flow Maps to Visualize Time-Series Data}}\\
+  Their experiment found benefits for remembering trends, but not quantities.
+  \textbf{Our use:} retain a static view and evaluate animation.
+  }
+  % Full references: Computer Graphics Forum 30(3) (2011);
+  % EPJ Data Science 12, article 28 (2023); Cartographic Perspectives 30,
+  % pp. 47--64 (1998). Full Johnson & Nelson title: Using Flow Maps to
+  % Visualize Time-Series Data: Comparing the Effectiveness of a Paper
+  % Map Series, a Computer Map Series, and Animation.
+\end{frame}
+
+% 4 / 5: The proposed interactive product, rather than an animation in this deck.
+\begin{frame}{Map design and interaction}
+  \begin{itemize}
+    \setlength{\itemsep}{2.5mm}
+    \item \textbf{Flow map of Slovenia:} municipality locations joined by
+      directed links; line width encodes the number of employed people.
+    \item \textbf{Explore:} select a municipality, switch incoming/outgoing
+      flows, filter by year and magnitude, and hover for exact counts.
+    \item \textbf{Reduce clutter:} show the strongest links first, with an
+      adjustable threshold and a linked ranking of destinations.
+    \item \textbf{Possible dynamic view:} animate people moving between
+      municipalities during a typical day, using grouped particles,
+      play/pause and a time slider.
+  \end{itemize}
+  \gap
+  {\small\color{Teal}\textbf{Design focus:} readable direction and magnitude,
+    consistent scales, accessible colours and a static comparison view.}
+\end{frame}
+
+% 5 / 5: Feasible baseline, honest temporal extension, and an evaluation plan.
+\begin{frame}{Feasibility and evaluation}
+  \textbf{Core deliverable}\\[1mm]
+  An interactive flow map using SURS data and municipal boundaries,
+  with filters, exact counts and comparisons between available years.
+  \vspace{3mm}
+
+  \textbf{Optional daily animation}\\[1mm]
+  {\small NAP counters offer vehicle flow, average speed and occupancy.
+  Check API access and historical coverage first. These are road measurements,
+  not hourly commuter origin--destination counts: any assumed departure times
+  and return journeys will be labelled as an \textbf{illustrative simulation}.}
+  \vspace{3mm}
+
+  \textbf{Evaluation}\\[1mm]
+  {\small Ask users to find a municipality's largest commuting destination and
+  compare two flows. Measure accuracy and completion time; compare static and
+  animated views if the extension is implemented.}
+  \source{Traffic source: \href{https://www.nap.si/en/datasets}{NAP catalogue: Traffic counters (english GeoJSON)}.
+    Research code/data links: \href{https://github.com/ajdapretnar/traffic-flows}{Pretnar Žagar et al.: traffic-flows repository}.}
+\end{frame}
+
+\end{document}
